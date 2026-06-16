@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Confessions - Share Your Truth</title>
+    <style>
+        /* === RESET AND BASE STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f172a 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* === UTILITIES === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === HEADER NAVIGATION === */
+        .header {
+            background: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #a78bfa;
+        }
+
+        /* === LANDING PAGE === */
+        .landing-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px 20px 20px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin: 0 auto;
+            z-index: 10;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #a78bfa, #06b6d4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #94a3b8;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* === AUTH PAGES === */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+        .auth-container {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .auth-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #a78bfa;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #e2e8f0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #64748b;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .auth-switch a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        /* === CONFESSION PAGE === */
+        .confession-page {
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 2rem;
+        }
+
+        .confession-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .confession-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #a78bfa;
+        }
+
+        .confession-subtitle {
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .confession-form {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .confession-textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #e2e8f0;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .confession-textarea:focus {
+            outline: none;
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1);
+        }
+
+        .confession-textarea::placeholder {
+            color: #64748b;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* === CONFESSIONS FEED === */
+        .confessions-feed {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .confession-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .confession-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .confession-text {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+        }
+
+        .confession-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .confession-time {
+            opacity: 0.7;
+        }
+
+        .confession-reactions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .reaction-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .reaction-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .auth-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .confession-form {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .confession-card {
+                margin: 0 1rem;
+            }
+        }
+
+        /* === SECTION VISIBILITY === */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Show landing page by default */
+        .page-section:first-child {
+            display: block;
+        }
+
+        /* === FLOATING ELEMENTS === */
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating decorative elements -->
+    <div class="floating-element">💭</div>
+    <div class="floating-element">🌙</div>
+    <div class="floating-element">✨</div>
+
+    <!-- === HEADER NAVIGATION === -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="" class="logo">Confess</a>
+            <ul class="nav-links">
+                <li><a href="">Home</a></li>
+                <li><a href="#confessions">Confessions</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- === LANDING PAGE === -->
+    <section class="page-section landing-page fade-in" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Share Your Truth</h1>
+                <p class="hero-subtitle">
+                    A safe, anonymous space to express your thoughts, feelings, and experiences. 
+                    Sometimes we all need to let it out, without judgment or fear.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#confessions" class="btn btn-primary">Confess Now</a>
+                    <a href="{% url 'login' %}" class="btn btn-secondary">Join Community</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === LOGIN/SIGNUP PAGE === -->
+    <section class="page-section auth-page fade-in" id="login">
+        <div class="container">
+            <div class="auth-container">
+                <h2 class="auth-title">Welcome Back</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                </form>
+                <div class="auth-switch">
+                    <p>Don't have an account? <a href="#signup">Sign up here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === SIGNUP PAGE === -->
+    <section class="page-section auth-page fade-in" id="signup">
+        <div class="container">
+            <div class="auth-container">
+                <h2 class="auth-title">Create Account</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email-signup">Email</label>
+                        <input type="email" id="email-signup" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password-signup">Password</label>
+                        <input type="password" id="password-signup" name="password" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </form>
+                <div class="auth-switch">
+                    <p>Already have an account? <a href="#login">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === MAIN CONFESSION PAGE === -->
+    <section class="page-section confession-page fade-in" id="confessions">
+        <div class="container">
+            <!-- Confession Header -->
+            <div class="confession-header">
+                <h1 class="confession-title">Anonymous Confessions</h1>
+                <p class="confession-subtitle">
+                    Share what's on your mind. All confessions are completely anonymous and posted without any identifying information.
+                </p>
+            </div>
+
+            <!-- Confession Form -->
+            <div class="confession-form">
+                <form>
+                    <textarea 
+                        class="confession-textarea" 
+                        placeholder="What's weighing on your mind? Share your thoughts, feelings, or experiences anonymously. This is a safe space for expression without judgment..."
+                        maxlength="2000"
+                        required
+                    ></textarea>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary">Clear</button>
+                        <button type="submit" class="btn btn-primary">Post Anonymously</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Confessions Feed -->
+            <div class="confessions-feed">
+                <!-- Sample Confession 1 -->
+                <div class="confession-card">
+                    <p class="confession-text">
+                        I've been struggling with anxiety for years but I'm too scared to tell anyone close to me. 
+                        Sometimes I feel like I'm drowning in my own thoughts, but putting on a brave face has become second nature. 
+                        Tonight I finally decided to seek help. Small steps, right?
+                    </p>
+                    <div class="confession-meta">
+                        <span class="confession-time">Posted 2 hours ago</span>
+                        <div class="confession-reactions">
+                            <button class="reaction-btn">💙 Support (24)</button>
+                            <button class="reaction-btn">🤗 Hugs (18)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Confession 2 -->
+                <div class="confession-card">
+                    <p class="confession-text">
+                        I secretly love my job even though I complain about it all the time to fit in with my coworkers. 
+                        There's something satisfying about solving problems and helping people, but I'm afraid if I show enthusiasm, 
+                        I'll be seen as naive or a try-hard.
+                    </p>
+                    <div class="confession-meta">
+                        <span class="confession-time">Posted 5 hours ago</span>
+                        <div class="confession-reactions">
+                            <button class="reaction-btn">👍 Relate (31)</button>
+                            <button class="reaction-btn">✨ Positive (12)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Confession 3 -->
+                <div class="confession-card">
+                    <p class="confession-text">
+                        After years of feeling lost, I finally found something I'm passionate about. 
+                        I'm 28 and going back to school to become a teacher. My family thinks I'm crazy for giving up a stable job, 
+                        but for the first time in years, I wake up excited about my future.
+                    </p>
+                    <div class="confession-meta">
+                        <span class="confession-time">Posted 8 hours ago</span>
+                        <div class="confession-reactions">
+                            <button class="reaction-btn">🎉 Inspiring (45)</button>
+                            <button class="reaction-btn">💪 Strength (23)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Confession 4 -->
+                <div class="confession-card">
+                    <p class="confession-text">
+                        I miss my childhood best friend so much it hurts. We drifted apart after high school and now we're both adults with families. 
+                        I think about reaching out all the time but I'm scared too much has changed. 
+                        Sometimes I wonder if they think about me too.
+                    </p>
+                    <div class="confession-meta">
+                        <span class="confession-time">Posted 12 hours ago</span>
+                        <div class="confession-reactions">
+                            <button class="reaction-btn">💔 Sad (29)</button>
+                            <button class="reaction-btn">🤗 Comfort (35)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Confession 5 -->
+                <div class="confession-card">
+                    <p class="confession-text">
+                        I've been sober for 6 months today. It's the longest I've gone without drinking in over a decade. 
+                        Some days are harder than others, but I'm starting to remember who I am without needing anything to numb the pain. 
+                        I'm proud of myself, even if I can't tell anyone yet.
+                    </p>
+                    <div class="confession-meta">
+                        <span class="confession-time">Posted 1 day ago</span>
+                        <div class="confession-reactions">
+                            <button class="reaction-btn">🌟 Proud (67)</button>
+                            <button class="reaction-btn">💪 Strong (42)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Basic navigation functionality with CSS only -->
+    <style>
+        /* CSS-only navigation using :target pseudo-selector */
+        .page-section {
+            display: none;
+        }
+
+        .page-section:target {
+            display: block;
+        }
+
+        /* Show landing page by default when no hash */
+        .page-section#home {
+            display: block;
+        }
+
+        .page-section:target ~ .page-section#home {
+            display: none;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Active navigation highlighting */
+        .nav-links a {
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #a78bfa;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+    </style>
+</body>
+</html>
